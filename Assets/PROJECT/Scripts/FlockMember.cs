@@ -30,7 +30,7 @@ public class FlockMember : MonoBehaviour
     {
         while (true)
         {
-            float waitTime = Random.Range(0.25f, 0.55f);
+            float waitTime = Random.Range(0.25f, 0.75f);
             yield return new WaitForSeconds(waitTime);
             FlockingBehaviour();
         }
@@ -41,9 +41,9 @@ public class FlockMember : MonoBehaviour
         Vector3 cohesion = Vector3.zero;
         Vector3 separation = Vector3.zero;
         Vector3 align = Vector3.zero;
-        int num = 0;
+        int numUnalignedMembers = 0;
 
-        foreach (GameObject go in managerRef.allFlocks)
+        foreach (GameObject go in managerRef.allFlockMembers)
         {
             if (go != this.gameObject)
             {
@@ -52,17 +52,17 @@ public class FlockMember : MonoBehaviour
                 {
                     cohesion += go.transform.position;
                     align += go.GetComponent<FlockMember>().Direction;
-                    num++;
+                    numUnalignedMembers++;
                     separation -= (transform.position - go.transform.position) / (distance * distance);
                 }
             }
         }
 
-        if (num > 0)
+        if (numUnalignedMembers > 0)
         {
-            align /= num;
+            align /= numUnalignedMembers;
             Speed = Mathf.Clamp(align.magnitude, managerRef.minSpeed, managerRef.maxSpeed);
-            cohesion = (cohesion / num - transform.position).normalized * Speed;
+            cohesion = (cohesion / numUnalignedMembers - transform.position).normalized * Speed;
 
             Vector3 rawDir = cohesion + align + separation;
 
