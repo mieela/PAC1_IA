@@ -45,10 +45,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlockManager
   flockPrefab: {fileID: 1000012081666484, guid: c257531938a8541489a508dad7be0a82, type: 3}
+  hasLeader: 1
   numFlockMembers: 10
   distOffset: 2.5
   allFlockMembers: []
   minSpeed: 1.25
   maxSpeed: 2
   neighbourDistance: 6
-  rotationSpeed: 8
+  rotationSpeed: 10
+  leaderWeight: 8
+  leaderInfluenceDistance: 25

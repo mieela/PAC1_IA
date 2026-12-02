@@ -19,6 +19,12 @@ public class FlockManager : MonoBehaviour
     [Range(0.0f, 20.0f)]
     public float rotationSpeed;
 
+    [Header("Leader Settings")]
+    [Range(1.0f, 10.0f)]
+    public float leaderWeight = 8f;
+    [Range(0.0f, 35.0f)]
+    public float leaderInfluenceDistance = 20f;
+
     void Start() 
     {
         allFlockMembers = new GameObject[numFlockMembers];
