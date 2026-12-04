@@ -16,6 +16,8 @@ public class FlockMember : MonoBehaviour
 
     public void SetExternalControl(bool value)
     {
+        if (value == ExternalControl) return;
+
         Debug.Log(value);
         ExternalControl = value;
         lastPos = transform.position;
@@ -42,6 +44,7 @@ public class FlockMember : MonoBehaviour
             {
                 Direction = vel;
                 Speed = Mathf.Clamp(vel.magnitude, managerRef.minSpeed, managerRef.maxSpeed);
+                Speed *= 0.7f;
             }
             return;
         }
@@ -91,7 +94,7 @@ public class FlockMember : MonoBehaviour
             align += other.Direction * memberWeight;
             totalWeight += memberWeight;
 
-            separation -= (transform.position - go.transform.position) / (distance * distance);
+            separation -= (transform.position - go.transform.position) / distance;
         }
 
         if (totalWeight > 0f)

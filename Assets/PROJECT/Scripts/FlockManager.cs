@@ -21,9 +21,9 @@ public class FlockManager : MonoBehaviour
 
     [Header("Leader Settings")]
     [Range(1.0f, 10.0f)]
-    public float leaderWeight = 8f;
-    [Range(0.0f, 35.0f)]
-    public float leaderInfluenceDistance = 20f;
+    public float leaderWeight = 9f;
+    [Range(0.0f, 100.0f)]
+    public float leaderInfluenceDistance = 70f;
 
     void Start() 
     {

@@ -84,6 +84,7 @@ MonoBehaviour:
   m_Graph: {fileID: -3413698691294547142, guid: eea840d79a8656548a576c554de519bf, type: 2}
   m_BlackboardVariableOverridesList:
   - rid: 2705918461856972884
+  - rid: 6970889526233006149
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -98,3 +99,11 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 2255190859554959933}
+    - rid: 6970889526233006149
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 13403114951714494728
+          m_Value1: 8783627615003070156
+        Name: IntrudersDetectionRange
+        m_Value: 12
